@@ -1,0 +1,27 @@
+name: Build Comp 2A VST3
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure CMake
+        run: cmake -B build -A x64
+
+      - name: Build VST3 and Standalone
+        run: cmake --build build --config Release --parallel
+
+      - name: Upload Comp 2A Plugin
+        uses: actions/upload-artifact@v4
+        with:
+          name: Comp2A-TAKASHI-G-AUDIO-Windows
+          path: build/Comp2A_artefacts/Release/
+          if-no-files-found: error
